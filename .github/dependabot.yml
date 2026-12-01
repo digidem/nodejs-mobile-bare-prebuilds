@@ -11,7 +11,7 @@ updates:
 
   # Pinned build toolchain for the prebuild action. One PR per package, so a
   # bad upstream release can't hold up the others; ci.yml builds and
-  # emulator-tests each bump. The cmake-napi fork is a tarball URL at a commit
+  # tests each bump on Android and iOS. The cmake-napi fork is a tarball URL at a commit
   # and is bumped by hand.
   - package-ecosystem: npm
     directory: /.github/actions/prebuild/toolchain

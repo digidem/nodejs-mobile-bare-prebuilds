@@ -1,6 +1,6 @@
 name: CI (pipeline self-test)
 
-# Runs the real prebuild -> emulator-test pipeline on every PR that touches
+# Runs the real prebuild -> emulator/simulator test pipeline on every PR that touches
 # the workflows or the composite actions. Because the reusable workflows
 # check out the actions at their own `job.workflow_sha`, the PR's in-flight
 # changes are what actually run — no need for temporary action-ref pins or
