@@ -7,9 +7,8 @@ name: CI (pipeline self-test)
 # manual `test.yml` dispatches. The test harness itself comes from npm, at the
 # workflows' `harness_version`.
 #
-# Android-only on purpose: it's the cheap leg (~15 min on ubuntu runners,
-# including the floor-API emulator) and where toolchain regressions like
-# the RELR Android < 9 crash live. Run `test.yml` manually for an iOS leg.
+# Both platforms: the iOS leg takes about as long as Android, and macOS
+# runners are free for this public repo.
 
 on:
   pull_request:
@@ -40,3 +39,18 @@ jobs:
     uses: ./.github/workflows/test-android.yml
     with:
       module_spec: ${{ needs.build-android.outputs.module_spec }}
+
+  build-ios:
+    uses: ./.github/workflows/prebuild.yml
+    with:
+      module_name: quickbit-native
+      platform: ios
+      arch: arm64
+      simulator: true
+      module_version: "2.4.9"
+
+  test-ios:
+    needs: build-ios
+    uses: ./.github/workflows/test-ios.yml
+    with:
+      module_spec: ${{ needs.build-ios.outputs.module_spec }}

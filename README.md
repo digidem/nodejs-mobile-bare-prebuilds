@@ -251,7 +251,7 @@ version, the build fails and names the package, so the fix is to bump the pin
 rather than build against an older version without noticing.
 
 Dependabot proposes updates to the pins weekly, and `ci.yml` builds and
-emulator-tests each one before it merges. The `cmake-napi` fork is pinned to a
+tests each one on the Android emulator and iOS simulator before it merges. The `cmake-napi` fork is pinned to a
 commit tarball, so update its URL in `package.json` by hand and run
 `npm install --ignore-scripts` in that directory to refresh the lockfile.
 
@@ -290,8 +290,8 @@ ship.
 ### Cutting a release
 
 1. Merge to `main`. PRs touching `.github/**` run the
-   real pipeline (`ci.yml`: prebuild → emulator test, including the
-   floor-API emulator), at the PR's own commit — in-flight changes are what
+   real pipeline (`ci.yml`: prebuild → Android emulator and iOS simulator
+   tests, including the floor-API emulator), at the PR's own commit — in-flight changes are what
    execute, so no manual validation dispatch is needed.
 2. Tag a semver release and push it:
 
